@@ -1821,7 +1821,6 @@ ACT.openSignup = () => setStage("welcome");
 ACT.switchUser = () => setStage("login");
 ACT.obLogin = () => setStage("login");
 ACT.emStart = () => { authDraft.provider = "local"; setStage("email"); };
-ACT.gmailStart = () => { authDraft.provider = "gmail"; setStage("gmail"); };
 ACT.obBack = () => { const s = modal.stage; setStage(s === "level" ? "profile" : s === "profile" ? (authDraft.provider === "gmail" ? "gmail" : "pw") : s === "pw" ? "email" : "welcome"); };
 ACT.playGuest = () => { modal = null; authDraft = freshDraft(); renderApp(); toast("تو نوکە وەک میڤان یاری دکەی.", "info"); };
 ACT.emNext = () => { const c = checkEmail(authDraft.email); if (!c.ok) return authErr(c.msg); authDraft.email = normEmail(authDraft.email); setStage("pw"); };
@@ -1909,14 +1908,12 @@ function authModalHTML() {
     <div class="ob-top">${langSelHTML()}<button type="button" class="btn ghost sm" data-act="obLogin">چوونا ژوور</button><button type="button" class="ob-x" data-act="closeModal" aria-label="${T.close}">✕</button></div>
     <div class="emb" aria-hidden="true">♟</div><h2>بخێر بێی بۆ ئەکادیمیایێ!</h2>
     <p class="muted">هەژمارەکێ دروست بکە دا پێشڤەچوونا تە بهێتە پاراستن و ناڤێ تە ل خشتەیێ دیار ببیت.</p>
-    <button type="button" class="soc g wide" data-act="gmailStart">بەردەوام بە ب Google</button>
     <button type="button" class="btn gold wide" data-act="emStart">✉ بەردەوام بە ب ئیمەیلێ</button>
     <div class="or"><span>یان</span></div>
     <button type="button" class="btn ghost wide" data-act="playGuest">♟ وەک میڤان یاری بکە</button></div>`;
   if (st === "login") return `<div class="ob">${top}<div class="emb sm" aria-hidden="true">♟</div><h2>چوونا ژوور</h2>
     <div class="form">${fld("name", "ئیمەیل یان ناڤێ بەکارهێنەری", "text", 'dir="ltr" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false"')}${pwf("pw", "پەیڤا نهێنی", "current-password")}</div>${err}
     <div class="row gap center"><button type="button" class="btn gold" data-act="authSubmit">چوونا ژوور</button>${back}</div>
-    <button type="button" class="soc g wide" data-act="gmailStart">بەردەوام بە ب Google</button>
     <p class="small muted center-t">هەژمارەکا تە نینە؟ <button type="button" class="linkbtn" data-act="emStart">هەژمارەکێ نوی دروست بکە</button></p></div>`;
   if (st === "email") { const c = checkEmail(authDraft.email); return `<div class="ob">${top}${bar(1)}<h2>ئیمەیلا تە چیە؟</h2>
     <div class="form">${fld("email", "ئیمەیل", "email", 'dir="ltr" inputmode="email" autocomplete="email" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="name@example.com" data-hint="eh"', true)}${hint("eh", c)}</div>${err}
@@ -2849,7 +2846,7 @@ const firebaseConfig = {
   appId: "1:953327721634:web:6cda18cb63d7cccb0f8bfb",
   measurementId: "G-5KRRN5NKD1"
 };
-const OWNER_UID = "MQwgxQr84dNuMZJpF2mda7up3Nk1";   // OWNER: paste your own Firebase UID here (shown in Profile → «Cloud ID» after you sign in) – and the same UID in firestore.rules. Empty = nobody sees the stats panel.
+const OWNER_UID = "";   // OWNER: paste your own Firebase UID here (shown in Profile → «Cloud ID» after you sign in) – and the same UID in firestore.rules. Empty = nobody sees the stats panel.
 const CLOUD_ENABLED = true;
 const DOCROOT = "projects/" + firebaseConfig.projectId + "/databases/(default)/documents";
 const FB = { fs: "https://firestore.googleapis.com/v1/" + DOCROOT, auth: "https://identitytoolkit.googleapis.com/v1/accounts:", tok: "https://securetoken.googleapis.com/v1/token" };
